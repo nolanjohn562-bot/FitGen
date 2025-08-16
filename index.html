@@ -1,0 +1,41 @@
+def generate_workout_plan(goal):
+    workout_plans = {
+        "strength": [
+            "1. Squats - 3 sets of 10 reps",
+            "2. Push-ups - 3 sets of 10 reps",
+            "3. Deadlifts - 3 sets of 10 reps",
+            "4. Bench Press - 3 sets of 10 reps",
+            "5. Pull-ups - 3 sets of 5 reps"
+        ],
+        "cardio": [
+            "1. Running - 30 minutes",
+            "2. Cycling - 30 minutes",
+            "3. Jump Rope - 15 minutes",
+            "4. HIIT Workout - 20 minutes",
+            "5. Swimming - 30 minutes"
+        ],
+        "flexibility": [
+            "1. Forward Bend - 3 sets of 30 seconds",
+            "2. Cat-Cow Stretch - 3 sets of 10 reps",
+            "3. Seated Hamstring Stretch - 3 sets of 30 seconds",
+            "4. Butterfly Stretch - 3 sets of 30 seconds",
+            "5. Cobra Stretch - 3 sets of 30 seconds"
+        ]
+    }
+
+    return workout_plans.get(goal.lower(), "Sorry, I don't have a workout plan for that goal.")
+
+def main():
+    print("Welcome to the Workout Plan Generator!")
+    goal = input("What do you want to work on? (strength, cardio, flexibility): ")
+    workout_plan = generate_workout_plan(goal)
+
+    print("\nYour Workout Plan:")
+    if isinstance(workout_plan, list):
+        for exercise in workout_plan:
+            print(exercise)
+    else:
+        print(workout_plan)
+
+if __name__ == "__main__":
+    main()
